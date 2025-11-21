@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>午餐吃什麼 - 漫畫版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --comic-red: #ff4136;
+            --comic-yellow: #ffdc00;
+            --comic-blue: #0074d9;
+            --comic-black: #111111;
+            --comic-white: #ffffff;
+            --border-thick: 4px solid var(--comic-black);
+            --shadow-offset: 8px;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--comic-red); /* 改成紅色背景更有食慾 */
+            background-image: radial-gradient(var(--comic-white) 20%, transparent 20%),
+                              radial-gradient(var(--comic-white) 20%, transparent 20%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            font-family: 'Bangers', cursive; /* 注意：中文字會自動回退到系統預設字體，但英文字母仍有效 */
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 340px;
+            text-align: center;
+        }
+
+        .title-badge {
+            background: var(--comic-yellow);
+            border: var(--border-thick);
+            padding: 10px 20px;
+            transform: rotate(-3deg) skew(-5deg);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--comic-black);
+            margin-bottom: 30px;
+            display: inline-block;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--comic-blue);
+            text-shadow: 2px 2px 0 var(--comic-black);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .machine-box {
+            background: var(--comic-white);
+            border: var(--border-thick);
+            padding: 30px 20px;
+            position: relative;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--comic-black);
+        }
+
+        .result-burst {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 20px auto;
+            background: var(--comic-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            clip-path: polygon(
+                20% 0%, 30% 10%, 45% 0%, 55% 15%, 70% 0%, 85% 15%, 100% 0%, 
+                90% 25%, 100% 40%, 85% 50%, 100% 70%, 85% 85%, 70% 100%, 
+                55% 85%, 40% 100%, 25% 85%, 10% 100%, 15% 70%, 0% 50%, 
+                15% 35%, 0% 20%
+            );
+            transition: all 0.2s ease;
+        }
+
+        .result-text {
+            /* 字體調小一點以容納中文食物名稱 */
+            font-size: 3rem; 
+            color: var(--comic-yellow);
+            -webkit-text-stroke: 1.5px var(--comic-black);
+            text-shadow: 3px 3px 0 var(--comic-black);
+            z-index: 2;
+            line-height: 1.2;
+            font-family: "Microsoft JhengHei", "Bangers", sans-serif; /* 確保中文顯示粗體 */
+            font-weight: 900;
+            padding: 10px;
+            word-break: keep-all;
+        }
+
+        .pow-text {
+            position: absolute;
+            top: -25px;
+            right: -15px;
+            font-size: 1.8rem;
+            color: var(--comic-white);
+            background: var(--comic-red);
+            padding: 5px 15px;
+            border: 2px solid var(--comic-black);
+            transform: rotate(20deg);
+            display: none;
+            z-index: 20;
+        }
+
+        .draw-btn {
+            background: var(--comic-yellow);
+            color: var(--comic-black);
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            padding: 15px 30px;
+            border: var(--border-thick);
+            cursor: pointer;
+            box-shadow: 5px 5px 0 var(--comic-black);
+            transition: transform 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .draw-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 1px 1px 0 var(--comic-black);
+        }
+
+        .draw-btn:disabled {
+            background: #ccc;
+            color: #666;
+            transform: translate(4px, 4px);
+            box-shadow: 1px 1px 0 var(--comic-black);
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .shaking {
+            animation: shake 0.5s infinite;
+        }
+
+        .popping {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title-badge">
+            <h1>LUNCH TIME!</h1>
+        </div>
+
+        <div class="machine-box" id="machine">
+            <div class="pow-text" id="pow">YUM!</div>
+            <div class="result-burst" id="burst-area">
+                <span class="result-text" id="result">?</span>
+            </div>
+            
+            <button class="draw-btn" id="btn" onclick="drawFood()">
+                EAT WHAT?
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ✏️ 在這裡修改你的午餐清單
+        const foodMenu = [
+            "麥當勞", "牛肉麵", "便利商店", "健康餐盒", 
+            "水餃", "義大利麵", "滷肉飯", "泰式料理", 
+            "拉麵", "炸雞排", "不吃了", "壽司", "火鍋"
+        ];
+
+        function drawFood() {
+            const btn = document.getElementById('btn');
+            const machine = document.getElementById('machine');
+            const resultText = document.getElementById('result');
+            const burstArea = document.getElementById('burst-area');
+            const powText = document.getElementById('pow');
+
+            // 鎖定按鈕
+            btn.disabled = true;
+            btn.innerText = "THINKING...";
+            
+            // 重置顯示
+            resultText.innerText = "?";
+            powText.style.display = 'none';
+            burstArea.classList.remove('popping');
+            
+            // 開始晃動
+            machine.classList.add('shaking');
+
+            // 1.5秒後出結果
+            setTimeout(() => {
+                // 從清單中隨機挑選
+                const randomIndex = Math.floor(Math.random() * foodMenu.length);
+                const chosenFood = foodMenu[randomIndex];
+                
+                machine.classList.remove('shaking');
+                
+                // 顯示結果
+                resultText.innerText = chosenFood;
+                burstArea.classList.add('popping');
+                powText.style.display = 'block';
+                
+                // 如果抽到「不吃了」，就把 "YUM!" 改成 "OH NO!"
+                if(chosenFood === "不吃了") {
+                    powText.innerText = "OH NO!";
+                } else {
+                    powText.innerText = "YUM!";
+                }
+                
+                btn.innerText = "AGAIN?";
+                btn.disabled = false;
+
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
